@@ -1,48 +1,27 @@
-import Image from 'next/image'
-import Link from 'next/link'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
-const Home = () => {
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
+import VoterGuide from '@/components/voter-guide/voter-guide'
 
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight">
-            votecoosgop is ready. Edit src/app/page.jsx to get started.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-muted-foreground">
-            Tailwind, shadcn/ui, and the App Router are wired up per the project
-            code-style rules.
-          </p>
-        </div>
+import './voter-guide.css'
 
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <Link
-            href="/"
-            className="flex h-12 w-full items-center justify-center rounded-full bg-foreground px-5 text-background transition-colors hover:opacity-90 md:w-[158px]"
-          >
-            Home
-          </Link>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/10 px-5 transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10 md:w-[158px]"
-            href="https://nextjs.org/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  )
+const COMPONENT_DIR = join(process.cwd(), 'src', 'components', 'voter-guide')
+const html = readFileSync(join(COMPONENT_DIR, 'voter-guide-body.html'), 'utf8')
+const script = readFileSync(join(COMPONENT_DIR, 'voter-guide-script.js'), 'utf8')
+
+export const metadata = {
+  title: '2026 Voter Guide · Coos County Republicans',
+  description:
+    "An independent voter's guide for the May 2026 Republican Primary in Coos County, Oregon. " +
+    "Twenty-five questions, three Republican candidates, one ballot — compiled in the candidates' own words.",
+  openGraph: {
+    title: '2026 Voter Guide · Coos County Republicans',
+    description:
+      'Where Coos County candidates stand. Twenty-five questions, three Republicans, one ballot.',
+    type: 'article',
+  },
 }
+
+const Home = () => <VoterGuide html={html} script={script} />
 
 export default Home

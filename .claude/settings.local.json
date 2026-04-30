@@ -12,7 +12,17 @@
       "PowerShell(Get-NetTCPConnection *)",
       "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3003/ -m 3)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Read(//c/Users/Dev/Documents/GitHub/russellcleveland/**)",
+      "Read(//c/Users/Dev/Documents/GitHub/**)",
+      "Bash(node scripts/split-voter-guide.mjs)",
+      "Bash(PORT=3010 npm run dev)",
+      "Bash(curl -s -o /tmp/home.html -w \"HTTP %{http_code}  bytes=%{size_download}\\\\n\" http://localhost:3010/)",
+      "Bash(curl -s -o /dev/null -w \"lynn=%{http_code} \" http://localhost:3010/candidates/lynn.jpg)",
+      "Bash(curl -s -o /dev/null -w \"martindale=%{http_code} \" http://localhost:3010/candidates/martindale.png)",
+      "Bash(curl -s -o /dev/null -w \"coleman=%{http_code}\\\\n\" http://localhost:3010/candidates/coleman.jpeg)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" -m 3 http://localhost:3010/)"
     ]
   }
 }

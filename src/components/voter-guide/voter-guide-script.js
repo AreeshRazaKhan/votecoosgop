@@ -71,3 +71,29 @@ import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11
     }, { rootMargin: '-40% 0px -50% 0px' });
     sections.forEach(s => obs.observe(s.el));
   }
+
+  // Mobile / tablet nav toggle
+  const navEl = document.querySelector('.nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  if (navEl && navToggle) {
+    const closeMenu = () => {
+      navEl.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+    const openMenu = () => {
+      navEl.classList.add('menu-open');
+      navToggle.setAttribute('aria-expanded', 'true');
+    };
+    navToggle.addEventListener('click', () => {
+      if (navEl.classList.contains('menu-open')) closeMenu();
+      else openMenu();
+    });
+    navEl.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navEl.classList.contains('menu-open')) closeMenu();
+    });
+    const desktopMQ = window.matchMedia('(min-width: 1024px)');
+    desktopMQ.addEventListener('change', (e) => { if (e.matches) closeMenu(); });
+  }
